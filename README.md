@@ -1,53 +1,61 @@
 # SnX: 3D Outfit Customizer
-Welcome to SnX, your ultimate destination for exploring and customizing 3D outfits like never before! SnX revolutionizes the way you interact with fashion, offering a seamless and immersive experience powered by cutting-edge web technologies.
 
-- Craft your unique style statement with an extensive collection of 3D outfits and accessories.
-- Seamlessly mix and match clothing items, colors, and textures to curate your perfect ensemble.
-- Experience stunning 3D rendering powered by Three.js, Drei, and React Three Fiber for a lifelike preview of your customized outfit.
-- Built with Next.js for lightning-fast performance and server-side rendering, SnX offers a captivating user experience for fashion enthusiasts worldwide.
-- Repo: (https://github.com/qarq90/SnX)
+Design a shirt, shoes, pants or a cap in 3D: color it, print on it, and turn it around before you add it to your cart.
 
-<br>
+**Live site:** https://snx-qarq90.vercel.app/
 
-![image](https://github.com/qarq90/qarq90/assets/124421417/13ddd174-1947-45b1-9b7d-4610139414f9)
+![The SnX studio with a yellow shirt and a text print](docs/studio.jpg)
 
+## What you can do
 
-![image](https://github.com/qarq90/qarq90/assets/124421417/1e88a4f6-7a44-470d-b3fc-75ab1f6f317a)
+- **Customize four garments** in a live 3D studio: pick a swatch or an exact color, choose a size, and drag to turn the model.
+- **Print on them:** upload an image, add styled text, or generate a picture with AI, then click the garment to place it.
+- **Set the scene** with a background color or photo, a spotlight and floating shapes.
+- **Save designs** to your account, reopen them later, and see what others made on Trending.
+- **Export** a design as a PNG image or a GLB 3D file.
+- **Add to cart**, with prices in rupees. Checkout isn't built yet.
+- Use it on a phone or a desktop, in light or dark mode.
 
+![Choosing a garment in SnX](docs/create.jpg)
 
-## Explore Limitless Possibilities
-With SnX, dive into a world of endless possibilities. Explore a vast collection of 3D outfits, ranging from casual wear to haute couture. Immerse yourself in stunning visualizations, where every detail comes to life in exquisite 3D realism.
+## Built with
 
-## Customize Your Style
-Unleash your creativity with SnX's powerful customization tools. Mix and match different clothing items, colors, textures, and accessories to craft your unique style statement. Whether you're designing for a casual day out or a glamorous event, SnX provides the flexibility to express yourself like never before.
+| Area | Tools |
+| --- | --- |
+| App | Next.js 14 (App Router), React 18, JavaScript |
+| Interface | shadcn/ui, Tailwind CSS |
+| 3D | Three.js, React Three Fiber, Drei |
+| Data | Neon (serverless Postgres), Zod |
+| Accounts | Signed, HTTP-only session cookies and scrypt password hashes |
 
-## Seamless User Experience
-SnX offers a seamless user experience thanks to its integration with Next.js, providing lightning-fast performance and server-side rendering capabilities. Powered by Three.js, Drei, and React Three Fiber, SnX delivers stunning 3D graphics and smooth interactions, ensuring an immersive and engaging experience for every user.
-
-## How It Works
-
-Explore Outfits: Browse through a diverse range of 3D outfits and accessories.
-Customize: Mix and match clothing items, colors, and textures to create your perfect ensemble.
-Preview: Visualize your customized outfit from every angle with realistic 3D rendering.
-Save and Share: Save your creations and share them with friends on social media.
-
-## Built for Innovation
-SnX is built on the latest web technologies, leveraging the power of Next.js for seamless navigation and dynamic content delivery. Three.js, Drei, and React Three Fiber empower SnX with advanced 3D rendering capabilities, pushing the boundaries of web-based fashion customization.
-
-Experience the future of fashion with SnX. Unleash your creativity, explore new styles, and redefine the way you shop for clothing online. Get started with SnX today and step into a world of endless fashion possibilities.
-
-## Running the Project
+## Run it yourself
 
 You need Node.js 20.6 or newer and a [Neon](https://neon.tech) Postgres database.
 
 1. Install the packages: `npm install`
 2. Copy `.env.example` to `.env.local` and fill it in:
-   - `DATABASE_URL`: the connection string from the Neon console
-   - `SESSION_SECRET`: a long random string (`openssl rand -base64 32`)
-   - `WIZMODEL_API_KEY`: optional, turns on "Generate with AI"
-3. Create the tables: `npm run db:setup` (safe to run again)
+
+   | Variable | What it is |
+   | --- | --- |
+   | `DATABASE_URL` | The connection string from the Neon console |
+   | `SESSION_SECRET` | A long random string, for example from `openssl rand -base64 32` |
+   | `WIZMODEL_API_KEY` | Optional. Turns on "Use AI" in the studio |
+
+3. Create the tables: `npm run db:setup`
 4. Start the app: `npm run dev`, then open http://localhost:3000
 
-For production, run `npm run build` and `npm start` with the same variables set on the host.
+`db:setup` is safe to run again. It also upgrades tables from older versions of SnX and hashes any plaintext passwords in them, which can't be undone.
 
-The interface uses [shadcn/ui](https://ui.shadcn.com) and Tailwind CSS; the components are in `src/components/ui`.
+### Deploying
+
+Set the same variables on your host, run `npm run db:setup` against the production database, then deploy. On Vercel, add them under **Settings > Environment Variables** and redeploy.
+
+## Project layout
+
+| Path | What's there |
+| --- | --- |
+| `src/app` | Pages and API routes |
+| `src/components/studio` | The 3D studio |
+| `src/components/ui` | shadcn/ui components |
+| `src/lib/garments.js` | Garments, sizes and prices |
+| `db` | Database schema and setup script |
