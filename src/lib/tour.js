@@ -18,7 +18,7 @@ const CREATE_STEPS = [
 const STUDIO_STEPS = [
 	step("stage", "Your model", "Drag to turn it, or use the arrow keys for quarter turns."),
 	step("tab-style", "Style", "Set the garment color and size."),
-	step("tab-graphics", "Graphics", "Add images, text or AI pictures, then click the model to place them."),
+	step("tab-graphics", "Graphics", "Add images or text, then click the model to place them."),
 	step("tab-scene", "Scene", "Change the background, lighting and motion."),
 	step("more", "More options", "Export a PNG or 3D file, rename the design or start over."),
 	step("save", "Save", "Keep the design in your account."),

@@ -53,4 +53,3 @@ export const modelSchema = z.object({
 
 export const cartAddSchema = z.object({modelId: z.coerce.string().min(1).max(64)})
 export const cartUpdateSchema = z.object({quantity: z.number().int().min(1).max(99)})
-export const promptSchema = z.object({prompt: text("Prompt", 500)})

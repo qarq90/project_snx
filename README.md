@@ -9,7 +9,7 @@ Design a shirt, shoes, pants or a cap in 3D: color it, print on it, and turn it 
 ## What you can do
 
 - **Customize four garments** in a live 3D studio: pick a swatch or an exact color, choose a size, and drag to turn the model.
-- **Print on them:** upload an image, add styled text, or generate a picture with AI, then click the garment to place it.
+- **Print on them:** upload an image or add styled text, then click the garment to place it.
 - **Set the scene** with a background color or photo, a spotlight and floating shapes.
 - **Save designs** to your account, reopen them later, and see what others made on Trending.
 - **Export** a design as a PNG image or a GLB 3D file.
@@ -39,7 +39,6 @@ You need Node.js 20.6 or newer and a [Neon](https://neon.tech) Postgres database
    | --- | --- |
    | `DATABASE_URL` | The connection string from the Neon console |
    | `SESSION_SECRET` | A long random string, for example from `openssl rand -base64 32` |
-   | `WIZMODEL_API_KEY` | Optional. Turns on "Use AI" in the studio |
 
 3. Create the tables: `npm run db:setup`
 4. Start the app: `npm run dev`, then open http://localhost:3000

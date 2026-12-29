@@ -1,11 +1,11 @@
-import {Bot, CheckCheck, Palette, Ruler, Shirt, Sparkles} from "lucide-react"
+import {CheckCheck, Image, Palette, Ruler, Shirt, Sparkles} from "lucide-react"
 import {GithubIcon, InstagramIcon, LinkedinIcon, MailIcon, PhoneIcon, TwitterIcon} from "@/components/icons/brand"
 
 export const works = [
 	{icon: Shirt, tint: "bg-[#007a7a]", title: "Choose your style", description: "Start from a shirt, shoes, pants or a cap."},
 	{icon: Palette, tint: "bg-[#d6336c]", title: "Pick your colors", description: "Use a swatch or dial in an exact color."},
 	{icon: Ruler, tint: "bg-[#b35c00]", title: "Select your size", description: "Go from small to extra large."},
-	{icon: Bot, tint: "bg-[#6741d9]", title: "Generate art with AI", description: "Describe a picture and place it as a decal."},
+	{icon: Image, tint: "bg-[#6741d9]", title: "Set the scene", description: "Change the background, lighting and motion."},
 	{icon: Sparkles, tint: "bg-[#1c6dd0]", title: "Add your own graphics", description: "Upload images or set text, then click to place."},
 	{icon: CheckCheck, tint: "bg-[#2b8a3e]", title: "Review your model", description: "Turn it all the way around before you order."},
 ]
@@ -40,7 +40,7 @@ export const faqItems = [
 	},
 	{
 		title: "What Features Does SnX's 3D Outfit Customizer Offer?",
-		content: "SnX's 3D outfit customizer offers a wide range of features designed to enhance your customization experience. From a diverse selection of clothing items and accessories to customizable color palettes and AI generated image options, SnX empowers users to express their individual style preferences with ease. Additionally, SnX provides interactive tools for sizing adjustments, layering decals, and sharing creations with friends and social networks.",
+		content: "SnX's 3D outfit customizer offers a wide range of features designed to enhance your customization experience. From a diverse selection of clothing items and accessories to customizable color palettes, image uploads and styled text, SnX empowers users to express their individual style preferences with ease. Additionally, SnX provides interactive tools for sizing adjustments, layering decals, and sharing creations with friends and social networks.",
 	},
 	{
 		title: "How Does SnX Ensure Security and Privacy for User Data?",

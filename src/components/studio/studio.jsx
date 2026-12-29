@@ -208,7 +208,7 @@ export default function Studio({type, design}) {
 				</div>
 
 				<div className={cn("flex min-h-0 flex-1 flex-col", collapsed && "hidden lg:flex")}>
-					<Inspector onNeedAuth={() => setDialog("auth")}/>
+					<Inspector/>
 				</div>
 
 				<div className="grid grid-cols-[1fr_1.6fr] gap-2 border-t border-foreground/10 p-3">
