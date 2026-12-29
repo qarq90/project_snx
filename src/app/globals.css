@@ -92,6 +92,18 @@
 	.shelf {
 		@apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6;
 		scrollbar-width: none;
+		--fade-left: 0px;
+		--fade-right: 0px;
+		mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+	}
+
+	/* Fade only the side that has more to scroll to. */
+	.shelf[data-more-left="true"] {
+		--fade-left: 1.5rem;
+	}
+
+	.shelf[data-more-right="true"] {
+		--fade-right: 5rem;
 	}
 
 	.checkerboard {

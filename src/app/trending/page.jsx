@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Shelf from "@/components/app/shelf"
 import {Button} from "@/components/ui/button"
 import {GARMENT_LIST} from "@/lib/garments"
 import {getTrendingModels} from "@/lib/queries"
@@ -19,21 +20,18 @@ export default async function TrendingPage() {
 			<p className="mt-3 max-w-prose text-lg text-muted-foreground">The latest designs from the SnX community.</p>
 
 			{sections.map(({garment, models}) => (
-				<section key={garment.slug} className="mt-12">
-					<h2 className="mb-5 text-2xl font-bold tracking-tight">{garment.plural}</h2>
-					<ul className="shelf">
-						{models.map((model) => (
-							<li key={model.id} className="w-64 shrink-0 snap-start overflow-hidden rounded-3xl bg-card sm:w-72">
-								<img src={model.snapshot} alt={`${model.name}, a ${garment.name.toLowerCase()} design`} loading="lazy" className="aspect-square w-full bg-secondary object-cover"/>
-								<div className="p-4">
-									<h3 className="truncate font-semibold">{model.name}</h3>
-									<p className="truncate text-sm text-muted-foreground">by {model.username}</p>
-									{model.desc && <p className="mt-2 line-clamp-2 text-sm">{model.desc}</p>}
-								</div>
-							</li>
-						))}
-					</ul>
-				</section>
+				<Shelf key={garment.slug} title={garment.plural} className="mt-12" titleClassName="text-2xl font-bold tracking-tight">
+					{models.map((model) => (
+						<li key={model.id} className="w-64 shrink-0 snap-start overflow-hidden rounded-3xl bg-card sm:w-72">
+							<img src={model.snapshot} alt={`${model.name}, a ${garment.name.toLowerCase()} design`} loading="lazy" className="aspect-square w-full bg-secondary object-cover"/>
+							<div className="p-4">
+								<h3 className="truncate font-semibold">{model.name}</h3>
+								<p className="truncate text-sm text-muted-foreground">by {model.username}</p>
+								{model.desc && <p className="mt-2 line-clamp-2 text-sm">{model.desc}</p>}
+							</div>
+						</li>
+					))}
+				</Shelf>
 			))}
 
 			{sections.length === 0 && (

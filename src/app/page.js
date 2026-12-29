@@ -1,4 +1,5 @@
 import GarmentTile from "@/components/app/garment-tile"
+import Shelf from "@/components/app/shelf"
 import Hero from "@/components/home/hero"
 import {works, userReviews} from "@/lib/content"
 import {GARMENT_LIST} from "@/lib/garments"
@@ -37,17 +38,14 @@ export default function HomePage() {
 					</ul>
 				</section>
 
-				<section className="mt-24">
-					<h2 className="mb-7 text-3xl font-bold tracking-tight sm:text-4xl">What people say</h2>
-					<ul className="shelf" tabIndex={0} aria-label="Customer reviews">
-						{userReviews.map((review) => (
-							<li key={review.name} className="flex w-72 shrink-0 snap-start flex-col justify-between rounded-3xl bg-card p-6 sm:w-80">
-								<blockquote className="text-lg font-medium leading-snug">{review.text}</blockquote>
-								<p className="mt-8 text-sm text-muted-foreground">{review.name}</p>
-							</li>
-						))}
-					</ul>
-				</section>
+				<Shelf title="What people say" className="mt-24" titleClassName="text-3xl font-bold tracking-tight sm:text-4xl">
+					{userReviews.map((review) => (
+						<li key={review.name} className="flex w-72 shrink-0 snap-start flex-col justify-between rounded-3xl bg-card p-6 sm:w-80">
+							<blockquote className="text-lg font-medium leading-snug">{review.text}</blockquote>
+							<p className="mt-8 text-sm text-muted-foreground">{review.name}</p>
+						</li>
+					))}
+				</Shelf>
 			</div>
 		</main>
 	)
