@@ -36,11 +36,18 @@ SnX is built on the latest web technologies, leveraging the power of Next.js for
 
 Experience the future of fashion with SnX. Unleash your creativity, explore new styles, and redefine the way you shop for clothing online. Get started with SnX today and step into a world of endless fashion possibilities.
 
-## Installing the Project
+## Running the Project
 
-To install the project, you need to run the provided installer executable. Here are the steps:
+You need Node.js 20.6 or newer and a [Neon](https://neon.tech) Postgres database.
 
-- Download the project as a .zip from Code.
-- Extract the contents of the zip file.
-- Run the installer executable file.
-- Follow the installation instructions provided by the installer.
+1. Install the packages: `npm install`
+2. Copy `.env.example` to `.env.local` and fill it in:
+   - `DATABASE_URL`: the connection string from the Neon console
+   - `SESSION_SECRET`: a long random string (`openssl rand -base64 32`)
+   - `WIZMODEL_API_KEY`: optional, turns on "Generate with AI"
+3. Create the tables: `npm run db:setup` (safe to run again)
+4. Start the app: `npm run dev`, then open http://localhost:3000
+
+For production, run `npm run build` and `npm start` with the same variables set on the host.
+
+The interface uses [shadcn/ui](https://ui.shadcn.com) and Tailwind CSS; the components are in `src/components/ui`.

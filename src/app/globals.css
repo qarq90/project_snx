@@ -2,288 +2,144 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    --primary-theme-color: #008080;
-    --primary-toast-color: #008080AA;
-    --primary-color-yellow: #fdf800;
-    --primary-color-blue: #02d7f2;
-    --primary-color-red: #FF003C;
-    --primary-color-black: #181818;
-    --primary-comp-bg: #302f2f;
+@layer base {
+	:root {
+		color-scheme: light;
+		--background: 240 24% 96%;
+		--foreground: 240 6% 11%;
+		--card: 0 0% 100%;
+		--card-foreground: 240 6% 11%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 240 6% 11%;
+		--primary: 180 100% 24%;
+		--primary-foreground: 0 0% 100%;
+		--secondary: 240 8% 91%;
+		--secondary-foreground: 240 6% 11%;
+		--muted: 240 8% 91%;
+		--muted-foreground: 240 2% 40%;
+		--accent: 240 8% 91%;
+		--accent-foreground: 240 6% 11%;
+		--destructive: 354 76% 46%;
+		--destructive-foreground: 0 0% 100%;
+		--border: 240 6% 86%;
+		--input: 240 5% 82%;
+		--ring: 180 100% 24%;
+		--radius: 0.875rem;
+	}
 
-    --primary-bg: rgba(20, 20, 20, 0.75);
+	.dark {
+		color-scheme: dark;
+		--background: 240 6% 6%;
+		--foreground: 240 10% 96%;
+		--card: 240 3% 12%;
+		--card-foreground: 240 10% 96%;
+		--popover: 240 3% 15%;
+		--popover-foreground: 240 10% 96%;
+		--primary: 176 62% 48%;
+		--primary-foreground: 180 100% 7%;
+		--secondary: 240 2% 20%;
+		--secondary-foreground: 240 10% 96%;
+		--muted: 240 2% 20%;
+		--muted-foreground: 240 4% 66%;
+		--accent: 240 2% 22%;
+		--accent-foreground: 240 10% 96%;
+		--destructive: 3 90% 62%;
+		--destructive-foreground: 0 0% 8%;
+		--border: 240 3% 20%;
+		--input: 240 3% 26%;
+		--ring: 176 62% 48%;
+	}
 
-    --dropdown-text: var(--primary-theme-color);
+	* {
+		@apply border-border;
+	}
 
-    --primary-text-color: #ccc;
+	html {
+		-webkit-tap-highlight-color: transparent;
+	}
 
-    --primary-nav-background-color: #282828;
-    --primary-nav-text-color: #fff;
+	body {
+		@apply bg-background font-sans text-foreground antialiased;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
 }
 
+@layer components {
+	/* Translucent chrome that floats over content, like a macOS toolbar. */
+	.material {
+		@apply border border-black/5 bg-card/75 shadow-lg shadow-black/5 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-card/70 dark:shadow-black/40;
+	}
 
-::-webkit-scrollbar {
-    width: 2px;
+	/* Fills stay translucent on glass so they pick up what's behind them. */
+	.material .bg-secondary,
+	.material .hover\:bg-accent:hover {
+		background-color: hsl(var(--foreground) / 0.09);
+	}
+
+	.page {
+		@apply mx-auto w-full max-w-6xl px-4 pb-32 pt-20 sm:px-6 lg:pb-16 lg:pt-28;
+	}
+
+	.large-title {
+		@apply text-4xl font-bold tracking-tight sm:text-5xl;
+	}
+
+	.shelf {
+		@apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6;
+		scrollbar-width: none;
+	}
+
+	.checkerboard {
+		background: repeating-conic-gradient(#d9d9de 0% 25%, #fff 0% 50%) 50% / 24px 24px;
+	}
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--primary-theme-color);
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
 
-::-webkit-scrollbar-track {
-    background: var(--primary-comp-bg);
+/* Guided tour (driver.js) */
+.driver-popover.tour {
+	@apply rounded-2xl bg-popover p-5 font-sans text-popover-foreground shadow-2xl;
 }
 
-* {
-    scrollbar-color: var(--primary-theme-color) transparent;
+.driver-popover.tour .driver-popover-title {
+	@apply font-sans text-base font-semibold;
 }
 
-body {
-    margin: 0;
-    padding: 0;
-    width: 100vw;
-    height: 100svh;
-    overflow-x: hidden;
-    font-family: sans-serif;
-    background-color: var(--primary-color-black);
+.driver-popover.tour .driver-popover-description {
+	@apply font-sans text-sm text-muted-foreground;
 }
 
-.container {
-    display: flex;
-    height: 100%;
+.driver-popover.tour .driver-popover-progress-text {
+	@apply text-xs text-muted-foreground;
 }
 
-.showAuth {
-    opacity: 1 !important;
+.driver-popover.tour .driver-popover-close-btn {
+	@apply text-muted-foreground;
 }
 
-.hideAuth {
-    opacity: 0.05 !important;
+.driver-popover.tour .driver-popover-footer button {
+	@apply rounded-full border-0 bg-secondary px-3 py-1.5 font-sans text-xs font-medium text-secondary-foreground;
+	text-shadow: none;
 }
 
-
-.shadow-md {
-    box-shadow: none !important;
+.driver-popover.tour .driver-popover-footer .driver-popover-next-btn {
+	@apply bg-primary text-primary-foreground;
 }
 
-[data-color-mode*='dark'] .w-color-sketch {
-    --sketch-background: #323232 !important;
-}
-
-[data-color-mode*='dark'] .w-color-swatch {
-    --sketch-swatch-border-top: 1px solid #525252 !important;
-}
-
-[data-color-mode*='dark'] .w-color-block {
-    --block-background-color: #323232 !important;
-    --block-box-shadow: rgb(0 0 0 / 10%) 0 1px !important;
-}
-
-[data-color-mode*='dark'] .w-color-editable-input {
-    --editable-input-label-color: #757575 !important;
-    --editable-input-box-shadow: #616161 0px 0px 0px 1px inset !important;
-    --editable-input-color: #bbb !important;
-}
-
-[data-color-mode*='dark'] .w-color-github {
-    --github-border: 1px solid rgba(0, 0, 0, 0.2) !important;
-    --github-background-color: #323232 !important;
-    --github-box-shadow: rgb(0 0 0 / 15%) 0px 3px 12px !important;
-    --github-arrow-border-color: rgba(0, 0, 0, 0.15) !important;
-}
-
-[data-color-mode*='dark'] .w-color-compact {
-    --compact-background-color: #323232 !important;
-}
-
-[data-color-mode*='dark'] .w-color-material {
-    --material-background-color: #323232 !important;
-    --material-border-bottom-color: #707070 !important;
-}
-
-[data-color-mode*='dark'] .w-color-alpha {
-    --alpha-pointer-background-color: #6a6a6a !important;
-    --alpha-pointer-box-shadow: rgb(0 0 0 / 37%) 0px 1px 4px 0px !important;
-}
-
-.ql-editor {
-    background: transparent;
-    height: 70px !important;
-    max-height: 100px;
-    overflow: scroll;
-}
-
-.ql-container {
-    border: none !important;
-}
-
-.add-text-btn {
-    position: absolute;
-    top: 1px;
-    right: 2px;
-    color: var(--primary-theme-color);
-    font-size: 40px;
-}
-
-.ql-picker.ql-font .ql-picker-item {
-    font-size: 0;
-}
-
-.ql-picker.ql-font .ql-picker-item:before {
-    content: attr(data-value) !important;
-    font-size: 14px;
-}
-
-
-.ql-picker.ql-font .ql-active:before {
-    content: attr(data-value) !important;
-    font-size: 14px;
-}
-
-.export-glb-div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: absolute;
-    bottom: 20px;
-    right: 30px;
-    gap: 20px;
-    flex-direction: row-reverse;
-    z-index: 10;
-}
-
-.export-glb-div > button,
-.export-glb-div > div > button {
-    padding: 10px;
-    background: var(--primary-comp-bg);
-}
-
-.export-glb-div > button:hover,
-.export-glb-div > div:hover {
-    background: var(--primary-theme-color);
-}
-
-.export-glb-div > div > button {
-    box-shadow: none !important;
-}
-
-.export-glb-div > div > button:hover {
-    background: var(--primary-theme-color);
-}
-
-.export-glb-div > div > button.p-splitbutton-menubutton {
-    width: 2rem !important;
-}
-
-.p-tieredmenu {
-    background: var(--primary-color-black) !important;
-    z-index: 100;
-}
-
-.p-confirm-popup-reject {
-    margin-right: 10px;
-    outline: 2px solid var(--primary-theme-color);
-    outline-offset: 2px;
-    padding: 5px;
-}
-
-.p-confirm-popup-accept {
-    padding: 5px;
-    outline: 2px solid var(--primary-theme-color);
-    background-color: var(--primary-theme-color);
-}
-
-.p-confirm-popup {
-    background-color: var(--primary-color-black);
-}
-
-.p-dialog .p-dialog-header {
-    background-color: var(--primary-color-black);
-}
-
-.p-dialog .p-dialog-content,
-.p-dialog .p-dialog-footer {
-    background-color: var(--primary-comp-bg);
-}
-
-.p-dialog .p-dialog-content {
-    padding-bottom: 15px;
-}
-
-.p-dialog .p-dialog-content input {
-    background-color: var(--primary-color-black);
-    border-radius: 5px;
-}
-
-.p-toast-message-icon {
-    color: var(--primary-text-color);
-    display: none;
-}
-
-.p-toast-message-content {
-    color: var(--primary-text-color);
-    padding: 10px;
-    align-items: center;
-}
-
-.p-toast-message {
-    color: var(--primary-text-color);
-    border-style: solid;
-    border-width: 0 0 0 6px;
-    border-radius: 0;
-    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-}
-
-:-moz-focusring,
-:focus,
-button::-moz-focus-inner,
-:-moz-focusring *,
-:focus * {
-    appearance: none;
-    border-style: solid;
-    outline: revert !important;
-    outline-offset: revert !important;
-    -moz-outline-radius: revert !important;
-    box-shadow: revert !important;
-}
-
-
-@media (max-width: 768px) {
-    .p-splitbutton-defaultbutton.p-button.p-component.p-button-icon-only.p-button-raised {
-        padding-right: 0 !important;
-    }
-
-    .export-glb-div {
-        bottom: 20px;
-        right: 0;
-        left: 50%;
-        translate: -50%;
-        gap: 10px;
-    }
-
-    .export-glb-div button {
-        background: var(--primary-color-black) !important
-    }
-
-    .enter {
-        top: -50% !important;
-        height: 60px !important;
-    }
-
-    .p-toast.p-component {
-        right: 0 !important;
-        left: 50% !important;
-        translate: -50% !important;
-        top: 5rem !important;
-    }
-}
-
-a:focus,
-input:focus,
-button:focus,
-textarea:focus,
-select:focus {
-    outline: none !important;
+.driver-popover.tour .driver-popover-arrow {
+	@apply hidden;
 }

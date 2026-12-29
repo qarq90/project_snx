@@ -1,8 +1,4 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-	compiler: {
-		styledComponents: true
-	}
-}
+/** @type {import("next").NextConfig} */
+const nextConfig = {}
 
 module.exports = nextConfig

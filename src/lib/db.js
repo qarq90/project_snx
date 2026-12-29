@@ -1,17 +1,19 @@
-import mongoose from 'mongoose'
+import "server-only"
+import {neon} from "@neondatabase/serverless"
 
-const uri = process.env.MONGODB_URI
+let client
 
-export default async function connect() {
-    if (mongoose.connections[0].readyState) {
-        return;
-    }
-    try {
-        await mongoose.connect(uri);
-        console.log("Connected to MongoDB");
-    } catch (error) {
-        console.log(error);
-        console.log("Failed to connect to MongoDB");
-        throw error
-    }
+function getClient() {
+	if (!client) {
+		if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set. See .env.example.")
+		client = neon(process.env.DATABASE_URL)
+	}
+	return client
 }
+
+// One-shot queries over HTTP: no connection pool to manage in serverless functions.
+export const sql = (strings, ...values) => getClient()(strings, ...values)
+export const transaction = (queries) => getClient().transaction(queries)
+
+export const isUniqueViolation = (error) => error?.code === "23505"
+export const isInvalidId = (error) => error?.code === "22P02"

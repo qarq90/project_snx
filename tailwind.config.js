@@ -1,28 +1,42 @@
-/** @type {import('tailwindcss').Config} */
-import {nextui} from "@nextui-org/react";
+const withAlpha = (name) => `hsl(var(--${name}) / <alpha-value>)`
 
+/** @type {import('tailwindcss').Config} */
 module.exports = {
 	darkMode: "class",
-	content: [
-		'./src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-		'./src/components/**/*.{js,ts,jsx,tsx,mdx}',
-		'./src/app/**/*.{js,ts,jsx,tsx,mdx}',
-		"./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}"
-	],
+	content: ["./src/**/*.{js,jsx}"],
 	theme: {
-		colors: {
-			grayBlack: "#222222",
-			spaceBlack: "#1c1c1c",
-			cyberRed: "#FF003C",
-		},
-		
 		extend: {
-			backgroundImage: {
-				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-				'gradient-conic':
-					'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+			colors: {
+				background: withAlpha("background"),
+				foreground: withAlpha("foreground"),
+				card: {DEFAULT: withAlpha("card"), foreground: withAlpha("card-foreground")},
+				popover: {DEFAULT: withAlpha("popover"), foreground: withAlpha("popover-foreground")},
+				primary: {DEFAULT: withAlpha("primary"), foreground: withAlpha("primary-foreground")},
+				secondary: {DEFAULT: withAlpha("secondary"), foreground: withAlpha("secondary-foreground")},
+				muted: {DEFAULT: withAlpha("muted"), foreground: withAlpha("muted-foreground")},
+				accent: {DEFAULT: withAlpha("accent"), foreground: withAlpha("accent-foreground")},
+				destructive: {DEFAULT: withAlpha("destructive"), foreground: withAlpha("destructive-foreground")},
+				border: withAlpha("border"),
+				input: withAlpha("input"),
+				ring: withAlpha("ring"),
+			},
+			borderRadius: {
+				lg: "var(--radius)",
+				md: "calc(var(--radius) - 4px)",
+				sm: "calc(var(--radius) - 6px)",
+			},
+			fontFamily: {
+				sans: ["-apple-system", "BlinkMacSystemFont", "var(--font-inter)", "Segoe UI", "sans-serif"],
+			},
+			keyframes: {
+				"accordion-down": {from: {height: "0"}, to: {height: "var(--radix-accordion-content-height)"}},
+				"accordion-up": {from: {height: "var(--radix-accordion-content-height)"}, to: {height: "0"}},
+			},
+			animation: {
+				"accordion-down": "accordion-down 0.25s ease-out",
+				"accordion-up": "accordion-up 0.25s ease-out",
 			},
 		},
 	},
-	plugins: [nextui()],
+	plugins: [require("tailwindcss-animate")],
 }

@@ -1,32 +1,13 @@
-import {NextResponse} from 'next/server'
+import {NextResponse} from "next/server"
+import {readSession, SESSION_COOKIE} from "@/lib/session-token"
 
+// Sends signed-out visitors to sign in. The API and pages check the session again themselves.
 export async function middleware(request) {
-	// const pathname = request.nextUrl.pathname
-	// if (pathname.includes('/auth')) {
-	// 	const cookie = request.cookies.get({
-	// 		name: "session",
-	// 	})
-	// 	console.log("cookie", cookie)
-	// 	if (cookie?.value === "true") {
-	// 		return NextResponse.redirect(new URL('/', request.url))
-	// 	}
-	// 	return
-	// }
-	// if (!pathname.includes('/auth') && !pathname.includes('/api') && !pathname.includes('/images')) {
-	// 	const cookie = request.cookies.get({
-	// 		name: "session",
-	// 	})
-	// 	if (cookie?.value === "false") {
-	// 		return NextResponse.redirect(new URL('/auth', request.url))
-	// 	}
-	// }
-	// if (pathname.includes('/images/generated')) {
-	// 	console.clear()
-	// 	console.log('/IMAGES/GENERATED')
-	// 	return NextResponse.rewrite('/api' + pathname);
-	// }
+	const userId = await readSession(request.cookies.get(SESSION_COOKIE)?.value)
+	if (userId) return NextResponse.next()
+	const url = new URL("/auth", request.url)
+	url.searchParams.set("next", request.nextUrl.pathname)
+	return NextResponse.redirect(url)
 }
-//
-// export const config = {
-// 	matcher: ['/auth/', '/account/:path*', '/create/:path*', '/contact/:path*', '/'],
-// }
+
+export const config = {matcher: ["/cart", "/create/recent/:path*"]}

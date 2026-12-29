@@ -1,11 +1,14 @@
-import Link from 'next/link'
+import Link from "next/link"
+import {Button} from "@/components/ui/button"
 
 export default function NotFound() {
 	return (
-		<div className="flex flex-col justify-center items-center h-screen w-[100vw]"
-		     style={{color: 'var(--primary-theme-color)'}}>
-			<h1 className="text-[10rem]">404</h1>
-			<Link href="/" style={{textDecoration: 'underline'}}>Return Home</Link>
-		</div>
+		<main className="page flex min-h-dvh flex-col items-center justify-center text-center">
+			<h1 className="large-title">Page not found</h1>
+			<p className="mt-3 text-muted-foreground">It may have been moved or deleted.</p>
+			<Button asChild className="mt-8">
+				<Link href="/">Go to home</Link>
+			</Button>
+		</main>
 	)
 }
