@@ -25,5 +25,5 @@ export const DELETE = route(async () => {
 		sql`DELETE FROM models WHERE email = ${email}`,
 		sql`DELETE FROM users WHERE id = ${id}`,
 	])
-	endSession()
+	await endSession()
 })

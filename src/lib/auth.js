@@ -12,16 +12,19 @@ const cookieOptions = {
 }
 
 export async function startSession(userId) {
-	cookies().set(SESSION_COOKIE, await signSession(userId), {...cookieOptions, maxAge: SESSION_MAX_AGE})
+	const store = await cookies()
+	store.set(SESSION_COOKIE, await signSession(userId), {...cookieOptions, maxAge: SESSION_MAX_AGE})
 }
 
-export function endSession() {
-	cookies().set(SESSION_COOKIE, "", {...cookieOptions, maxAge: 0})
+export async function endSession() {
+	const store = await cookies()
+	store.set(SESSION_COOKIE, "", {...cookieOptions, maxAge: 0})
 }
 
 // The signed-in user, or null. Never includes the password hash.
 export const getCurrentUser = cache(async () => {
-	const userId = await readSession(cookies().get(SESSION_COOKIE)?.value)
+	const store = await cookies()
+	const userId = await readSession(store.get(SESSION_COOKIE)?.value)
 	if (!userId) return null
 	const [user] = await sql`SELECT id, username, email, phone FROM users WHERE id = ${userId}`
 	return user ?? null

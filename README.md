@@ -22,7 +22,7 @@ Design a shirt, shoes, pants or a cap in 3D: color it, print on it, and turn it 
 
 | Area | Tools |
 | --- | --- |
-| App | Next.js 14 (App Router), React 18, JavaScript |
+| App | Next.js 15 (App Router), React 19, JavaScript |
 | Interface | shadcn/ui, Tailwind CSS |
 | 3D | Three.js, React Three Fiber, Drei |
 | Data | Neon (serverless Postgres), Zod |

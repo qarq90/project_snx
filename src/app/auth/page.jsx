@@ -11,7 +11,7 @@ export const metadata = {title: "Sign in"}
 const safePath = (path) => (typeof path === "string" && /^\/(?![/\\])/.test(path) && !path.startsWith("/auth") ? path : "/")
 
 export default async function AuthPage({searchParams}) {
-	const next = safePath(searchParams.next)
+	const next = safePath((await searchParams).next)
 	if (await getCurrentUser().catch(() => null)) redirect(next)
 
 	return (
